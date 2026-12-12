@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITE FITNESS CLUB | Luxury Fitness</title>
+<meta name="description" content="ELITE FITNESS CLUB — premium fitness experience in Rohini, Delhi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold:#e6ad54;
+  --gold-light:#f3c779;
+  --ink:#080909;
+  --muted:#b8b8b5;
+  --line:rgba(255,255,255,.14);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--ink);
+  color:#f6f3ed;
+  font-family:'DM Sans',sans-serif;
+}
+a {color:inherit;text-decoration:none}
+
+.site-header {
+  height:78px;
+  position:absolute;
+  z-index:5;
+  top:0;left:0;right:0;
+  border-bottom:1px solid var(--line);
+  background:rgba(5,6,6,.72);
+  backdrop-filter:blur(10px);
+}
+.nav {
+  height:100%;
+  max-width:1260px;
+  padding:0 34px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  letter-spacing:1px;
+  font-weight:700;
+}
+.brand-mark {
+  color:var(--gold);
+  font-size:34px;
+}
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:36px;
+  color:#c8c7c4;
+  font-size:14px;
+}
+.nav-links a:hover {color:var(--gold)}
+
+.gold-btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  background:var(--gold);
+  color:#17120a;
+  padding:14px 25px;
+  border-radius:4px;
+  font-size:13px;
+  font-weight:700;
+  transition:.25s;
+  border:1px solid var(--gold);
+  cursor:pointer;
+}
+.gold-btn:hover {
+  background:var(--gold-light);
+  transform:translateY(-2px);
+}
+.text-btn {
+  font-size:14px;
+  font-weight:600;
+  padding:12px 18px;
+}
+.text-btn:hover {color:var(--gold)}
+
+.hero {
+  min-height:850px;
+  height:100vh;
+  max-height:1050px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  overflow:hidden;
+  background:#101111;
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+  linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.55) 45%,rgba(0,0,0,.72)),
+  url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2200&q=90') center/cover;
+}
+.hero-content {
+  position:relative;
+  z-index:1;
+  max-width:850px;
+  padding:120px 24px 90px;
+}
+.kicker {
+  color:var(--gold);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:5px;
+  text-transform:uppercase;
+}
+h1,.serif {
+  font-family:'Playfair Display',Georgia,serif;
+}
+.hero h1 {
+  font-size:clamp(55px,8vw,100px);
+  line-height:1.05;
+  font-weight:600;
+  margin:34px 0 26px;
+}
+.hero h1 span {color:var(--gold)}
+.hero p {
+  max-width:650px;
+  margin:0 auto;
+  color:#d0cfcb;
+  font-size:18px;
+  line-height:1.8;
+}
+.hero-actions {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:28px;
+  margin-top:42px;
+  flex-wrap:wrap;
+}
+.scroll-cue {
+  position:absolute;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:10px;
+  letter-spacing:4px;
+  color:#c7bca8;
+}
+.scroll-cue:after {
+  content:"";
+  display:block;
+  width:1px;
+  height:44px;
+  background:var(--gold);
+  margin:12px auto 0;
+}
+
+section {padding:110px 26px}
+.container {max-width:1180px;margin:auto}
+.section-kicker {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:4px;
+  font-weight:700;
+}
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,5vw,58px);
+  font-weight:600;
+  line-height:1.12;
+  margin:17px 0;
+}
+.section-copy {
+  color:var(--muted);
+  line-height:1.85;
+  max-width:620px;
+}
+
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+.about-photo {
+  height:520px;
+  width:100%;
+  object-fit:cover;
+  filter:brightness(.82);
+}
+.about-points {
+  display:flex;
+  gap:34px;
+  margin-top:32px;
+}
+.point strong {
+  display:block;
+  color:var(--gold);
+  font:600 30px 'Playfair Display',serif;
+}
+.point span {
+  font-size:11px;
+  color:#aaa;
+  letter-spacing:1.4px;
+}
+
+.dark-section {background:#101111}
+.center {text-align:center}
+.center .section-copy {margin:0 auto}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  margin-top:52px;
+}
+.card {
+  background:#171918;
+  border:1px solid rgba(255,255,255,.09);
+  overflow:hidden;
+}
+.card img {
+  width:100%;
+  height:245px;
+  object-fit:cover;
+  display:block;
+  filter:brightness(.8);
+}
+.card-body {padding:26px}
+.card h3 {
+  font:600 25px 'Playfair Display',serif;
+  margin-bottom:10px;
+}
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.membership-card {
+  padding:34px 30px;
+  border:1px solid rgba(255,255,255,.14);
+  background:#111313;
+}
+.membership-card.featured {
+  border-color:var(--gold);
+  background:linear-gradient(145deg,#201a11,#111313);
+}
+.plan-name {
+  font-size:13px;
+  letter-spacing:2px;
+  color:var(--gold);
+  font-weight:700;
+}
+.price {
+  font:600 43px 'Playfair Display',serif;
+  margin:20px 0 8px;
+}
+.price small {
+  font:400 13px 'DM Sans',sans-serif;
+  color:#aaa;
+}
+.membership-card ul {
+  list-style:none;
+  margin:25px 0;
+  color:#c6c4bf;
+  font-size:14px;
+  line-height:2.5;
+}
+.membership-card li:before {
+  content:"✦";
+  color:var(--gold);
+  margin-right:12px;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1fr;
+  grid-template-rows:220px 220px;
+  gap:14px;
+  margin-top:45px;
+}
+.gallery img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.78);
+}
+.gallery img:first-child {grid-row:span 2}
+
+.cta {
+  background:
+  linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.78)),
+  url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1800&q=85') center/cover;
+  text-align:center;
+}
+.cta .section-copy {margin:0 auto 30px}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  margin-top:45px;
+}
+.contact-item {
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+  color:#ccc;
+}
+.contact-item b {
+  display:block;
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:6px;
+}
+.contact-form {
+  display:grid;
+  gap:13px;
+}
+input,textarea {
+  width:100%;
+  padding:15px 16px;
+  background:#111313;
+  border:1px solid #383a38;
+  color:#fff;
+  font:14px 'DM Sans',sans-serif;
+  border-radius:2px;
+}
+textarea {min-height:120px;resize:vertical}
+
+footer {
+  padding:28px;
+  text-align:center;
+  border-top:1px solid var(--line);
+  color:#858580;
+  font-size:12px;
+}
+footer span {color:var(--gold)}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:1px solid var(--line);
+  color:white;
+  padding:8px 11px;
+  font-size:20px;
+}
+
+@media(max-width:800px) {
+  .nav {padding:0 20px}
+  .menu-toggle {display:block}
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:78px;left:0;right:0;
+    padding:22px;
+    background:#090a0a;
+    flex-direction:column;
+    gap:22px;
+  }
+  .nav-links.open {display:flex}
+  .nav>.gold-btn {display:none}
+  .hero {min-height:760px}
+  .about {
+    grid-template-columns:1fr;
+    gap:38px;
+  }
+  .about-photo {height:340px}
+  .cards {grid-template-columns:1fr 1fr}
+  .contact-grid {grid-template-columns:1fr}
+  .gallery {grid-template-rows:170px 170px}
+}
+@media(max-width:540px) {
+  .hero h1 {font-size:54px}
+  .hero p {font-size:15px}
+  .hero-actions {gap:12px}
+  .cards {grid-template-columns:1fr}
+  .gallery {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:160px 160px 160px;
+  }
+  .gallery img:first-child {grid-row:auto}
+  .about-points {gap:18px}
+  section {padding:78px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+<div class="nav">
+<a class="brand" href="#home">
+<span class="brand-mark">▲</span> ELITE
+</a>
+
+<button class="menu-toggle" aria-label="Toggle menu"
+onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+
+<nav class="nav-links">
+<a href="#about">About</a>
+<a href="#membership">Membership</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<a class="gold-btn" href="#contact">Book a Tour</a>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="kicker">Premium Fitness · Rohini, Delhi</div>
+
+<h1>Elevate Your<br><span>Performance</span></h1>
+
+<p>
+Where world-class training meets an exceptional fitness experience.
+Discover a space designed to help you move stronger, feel better
+and reach your goals.
+</p>
+
+<div class="hero-actions">
+<a class="gold-btn" href="#membership">Explore Memberships</a>
+<a class="text-btn" href="#about">Discover More ↗</a>
+</div>
+</div>
+
+<div class="scroll-cue">SCROLL</div>
+</section>
+
+<section id="about">
+<div class="container about">
+
+<img class="about-photo"
+src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=85"
+alt="Luxury fitness club interior">
+
+<div>
+<div class="section-kicker">THE ELITE EXPERIENCE</div>
+
+<h2 class="section-title">
+A Better Space<br>To Become Better.
+</h2>
+
+<p class="section-copy">
+Step into a focused, welcoming training environment with modern
+equipment and room to work towards your personal fitness goals.
+Whether you are starting fresh or building consistency,
+your next chapter begins here.
+</p>
+
+<div class="about-points">
+<div class="point"><strong>01</strong><span>YOUR GOALS</span></div>
+<div class="point"><strong>02</strong><span>YOUR JOURNEY</span></div>
+<div class="point"><strong>03</strong><span>YOUR PROGRESS</span></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="dark-section">
+<div class="container center">
+
+<div class="section-kicker">THE FACILITIES</div>
+<h2 class="section-title">Made For Your Best Work.</h2>
+<p class="section-copy">
+Explore the spaces and training options that make every visit count.
+</p>
+
+<div class="cards">
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=85" alt="Strength training area">
+<div class="card-body">
+<h3>Strength Training</h3>
+<p>Modern strength equipment for focused, progressive workouts.</p>
+</div>
+</article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=900&q=85" alt="Cardio training">
+<div class="card-body">
+<h3>Cardio Zone</h3>
+<p>Dedicated space to build stamina and support heart health.</p>
+</div>
+</article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85" alt="Functional training">
+<div class="card-body">
+<h3>Functional Fitness</h3>
+<p>Movement-focused sessions for balance, mobility and control.</p>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="membership">
+<div class="container center">
+
+<div class="section-kicker">MEMBERSHIP</div>
+<h2 class="section-title">Choose Your Commitment.</h2>
+<p class="section-copy">
+Simple demo membership options. Prices shown are illustrative.
+</p>
+
+<div class="cards">
+
+<article class="membership-card">
+<div class="plan-name">MONTHLY</div>
+<div class="price">₹999 <small>/ month</small></div>
+<p class="section-copy">A flexible way to begin your routine.</p>
+<ul>
+<li>Gym access</li>
+<li>General workout guidance</li>
+<li>Member support</li>
+</ul>
+<a class="gold-btn" href="#contact">Enquire Now</a>
+</article>
+
+<article class="membership-card featured">
+<div class="plan-name">MOST POPULAR</div>
+<div class="price">₹2,499 <small>/ 3 months</small></div>
+<p class="section-copy">Build consistency with a longer plan.</p>
+<ul>
+<li>Gym access</li>
+<li>General workout guidance</li>
+<li>Progress check-ins</li>
+</ul>
+<a class="gold-btn" href="#contact">Enquire Now</a>
+</article>
+
+<article class="membership-card">
+<div class="plan-name">YEARLY</div>
+<div class="price">₹7,999 <small>/ year</small></div>
+<p class="section-copy">Make training part of your lifestyle.</p>
+<ul>
+<li>Gym access</li>
+<li>General workout guidance</li>
+<li>Member support</li>
+</ul>
+<a class="gold-btn" href="#contact">Enquire Now</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="dark-section">
+<div class="container center">
+
+<div class="section-kicker">INSIDE ELITE</div>
+<h2 class="section-title">The Space. The Energy. The Focus.</h2>
+<p class="section-copy">A glimpse of the premium training atmosphere.</p>
+
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85" alt="Gym interior">
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=85" alt="Training equipment">
+<img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=85" alt="Weights">
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=85" alt="Fitness training">
+<img src="https://images.unsplash.com/photo-1599058917212-d750089bc07b?auto=format&fit=crop&w=800&q=85" alt="Gym workout">
+</div>
+
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<div class="section-kicker">YOUR NEXT CHAPTER STARTS HERE</div>
+<h2 class="section-title">Make Time For Your Best.</h2>
+<p class="section-copy">
+Visit ELITE FITNESS CLUB and explore a new standard of training.
+</p>
+<a class="gold-btn" href="#contact">Book a Tour</a>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+
+<div class="section-kicker">GET IN TOUCH</div>
+<h2 class="section-title">We’ll See You At The Club.</h2>
+
+<div class="contact-grid">
+
+<div>
+<div class="contact-item">
+<b>LOCATION</b>
+Sector 7, Rohini, Delhi, India
+</div>
+
+<div class="contact-item">
+<b>PHONE</b>
+8636438297
+</div>
+
+<div class="contact-item">
+<b>OPENING HOURS</b>
+Monday – Saturday · 6:00 AM – 10:00 PM
+</div>
+
+<div class="contact-item">
+<b>NOTE</b>
+Demo website concept. Contact details and timings are sample presentation information.
+</div>
+</div>
+
+<form class="contact-form" onsubmit="sendEnquiry(event)">
+<input id="name" required placeholder="Your Name">
+<input id="phone" required placeholder="Your Phone Number">
+<textarea id="message" placeholder="What would you like to know?"></textarea>
+<button class="gold-btn" type="submit">Send Enquiry on WhatsApp</button>
+</form>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+© <span id="year"></span> ELITE FITNESS CLUB · ROHINI, DELHI · DEMO WEBSITE
+</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+function sendEnquiry(e) {
+  e.preventDefault();
+
+  const number='918636438297';
+
+  const message=
+  `Hello ELITE FITNESS CLUB, my name is ${document.getElementById('name').value}. My phone number is ${document.getElementById('phone').value}. ${document.getElementById('message').value}`;
+
+  window.open(
+    'https://wa.me/'+number+'?text='+encodeURIComponent(message),
+    '_blank'
+  );
+}
+
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.querySelector('.nav-links').classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>
